@@ -1,0 +1,2501 @@
+<!DOCTYPE html>
+<html lang="ru" dir="ltr">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Планета — Одежда и обувь для всей семьи | Павлодар</title>
+<meta name="description" content="Одежда и обувь для всей семьи в Павлодаре. ТД «Саяхат», 1 этаж (Привокзальная площадь, 1А). Ежедневно 09:00–20:00. Привозы каждую неделю. @planeta_pvl14" />
+<meta name="theme-color" content="#790512" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Планета — Одежда и обувь для всей семьи | Павлодар" />
+<meta property="og:description" content="ТД «Саяхат», 1 этаж (Привокзальная площадь, 1А). Ежедневно 09:00–20:00. Привозы каждую неделю." />
+<meta property="og:image" content="images/avatar.jpg" />
+<link rel="icon" type="image/jpeg" href="images/avatar.jpg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+/* =====================================================================
+   ПЛАНЕТА — Одежда и обувь для всей семьи | Павлодар (@planeta_pvl14)
+   ---------------------------------------------------------------------
+   Brand palette sampled directly from images/avatar.jpg:
+     Crimson Bright : #B2061E
+     Crimson Mid    : #940718
+     Crimson Deep   : #790512
+     Gold Bright    : #F6CC85
+     Gold Mid       : #E2B163
+     Gold Dark      : #CA8C4A
+     Ivory / White  : #FFFFFF / #FAF4EA
+   ---------------------------------------------------------------------
+   Motion Design (Refero.design — Editorial Fashion Lookbook pattern):
+     - Orbital planetary rings & layered scroll-parallax hero
+     - Smooth scroll progress rail in metallic gold
+     - Editorial infinite ticker marquee ("weekly arrivals")
+     - Staggered reveal choreography & hover editorial zooms
+     - Zero-shift interactive map switcher (Google Maps / 2ГИС / Яндекс)
+   21st.dev UI Animations adapted to vanilla CSS/JS (no build step):
+     1. Spotlight Card (@ibelick, 21st.dev) — spring-interpolated
+        pointer-tracking radial gold/crimson glow + border highlight
+     2. Magnetic Button (@bundui, 21st.dev) — subtle cursor-attracting
+        spring motion on primary CTA actions
+   ===================================================================== */
+
+:root {
+  /* Sampled Brand Colors */
+  --crimson: #B2061E;
+  --crimson-mid: #940718;
+  --crimson-deep: #790512;
+  --gold-bright: #F6CC85;
+  --gold: #E2B163;
+  --gold-dark: #CA8C4A;
+
+  /* Atmospheric Surfaces */
+  --bg: #140306;
+  --bg-elev: #1F060A;
+  --surface: rgba(42, 8, 13, 0.72);
+  --surface-solid: #26070C;
+  --surface-hover: #330A10;
+
+  /* Typography & Contrast (>= 4.5:1) */
+  --ink: #FFFFFF;
+  --ivory: #FAF4EA;
+  --muted: #DFC8B0;
+  --muted-dim: #C7AA8E;
+  --line: rgba(226, 177, 99, 0.22);
+  --line-strong: rgba(246, 204, 133, 0.48);
+
+  /* Brand Gradients */
+  --grad-crimson: radial-gradient(circle at 50% 24%, #B2061E 0%, #940718 46%, #5B030D 100%);
+  --grad-gold: linear-gradient(125deg, #CA8C4A 0%, #F6CC85 45%, #E2B163 72%, #CA8C4A 100%);
+  --grad-gold-text: linear-gradient(180deg, #FFF3D1 0%, #F6CC85 46%, #CA8C4A 100%);
+
+  /* Metrics & Motion */
+  --radius-sm: 12px;
+  --radius: 20px;
+  --radius-lg: 28px;
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --font-body: "Manrope", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  /* Pointer Spotlight defaults (21st.dev @ibelick) */
+  --spot-x: 50%;
+  --spot-y: 50%;
+  --spot-alpha: 0;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--bg);
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(1200px 900px at 18% -5%, rgba(178, 6, 30, 0.28), transparent 60%),
+    radial-gradient(900px 700px at 90% 28%, rgba(226, 177, 99, 0.10), transparent 55%),
+    radial-gradient(1100px 800px at 50% 100%, rgba(121, 5, 18, 0.42), transparent 65%),
+    var(--bg);
+  color: var(--ivory);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  padding-bottom: 0;
+}
+
+a { color: inherit; text-decoration: none; }
+img { display: block; max-width: 100%; height: auto; }
+button { cursor: pointer; font: inherit; color: inherit; border: none; background: none; }
+
+:focus-visible {
+  outline: 2px solid var(--gold-bright);
+  outline-offset: 3px;
+}
+
+/* ---------- Scroll Progress Rail (Refero editorial cue) ---------- */
+.scroll-rail {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 100%;
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  background: var(--grad-gold);
+  z-index: 120;
+  pointer-events: none;
+  box-shadow: 0 0 12px rgba(246, 204, 133, 0.55);
+}
+
+/* ---------- Subtle Noise & Orbital Starfield ---------- */
+.ambient-stars {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.45;
+  background-image:
+    radial-gradient(1.5px 1.5px at 14% 22%, rgba(246, 204, 133, 0.8), transparent),
+    radial-gradient(1.5px 1.5px at 84% 16%, rgba(246, 204, 133, 0.65), transparent),
+    radial-gradient(2px 2px at 72% 62%, rgba(246, 204, 133, 0.55), transparent),
+    radial-gradient(1.5px 1.5px at 26% 78%, rgba(246, 204, 133, 0.5), transparent),
+    radial-gradient(1px 1px at 48% 36%, rgba(255, 255, 255, 0.55), transparent),
+    radial-gradient(1.5px 1.5px at 92% 84%, rgba(246, 204, 133, 0.6), transparent);
+}
+
+/* ---------- Container ---------- */
+.container {
+  position: relative;
+  z-index: 2;
+  width: min(1180px, 100% - 36px);
+  margin: 0 auto;
+}
+
+/* ---------- Header ---------- */
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 72px;
+  z-index: 90;
+  display: flex;
+  align-items: center;
+  transition: background 0.4s var(--ease-out-expo), border-color 0.4s var(--ease-out-expo), backdrop-filter 0.4s;
+  border-bottom: 1px solid transparent;
+}
+
+.site-header.scrolled {
+  background: rgba(20, 3, 6, 0.82);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom-color: var(--line);
+}
+
+.header-inner {
+  width: min(1180px, 100% - 36px);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  font-size: 15px;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.brand-mark img {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1.5px solid var(--gold);
+  box-shadow: 0 0 18px rgba(178, 6, 30, 0.65);
+}
+
+.brand-mark span.brand-sub {
+  display: block;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  color: var(--gold-bright);
+  margin-top: -2px;
+}
+
+.nav-links {
+  display: none;
+  align-items: center;
+  gap: 28px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.nav-links a {
+  position: relative;
+  padding: 6px 0;
+  transition: color 0.25s;
+}
+
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1.5px;
+  background: var(--grad-gold);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.35s var(--ease-out-expo);
+}
+
+.nav-links a:hover {
+  color: var(--ink);
+}
+
+.nav-links a:hover::after {
+  transform: scaleX(1);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.lang-switch {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--line);
+}
+
+.lang-switch button {
+  min-width: 38px;
+  height: 30px;
+  padding: 0 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+  transition: background 0.3s, color 0.3s;
+}
+
+.lang-switch button.active {
+  background: var(--grad-gold);
+  color: #2A050A;
+}
+
+.header-cta {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  height: 38px;
+  padding: 0 16px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  background: var(--crimson);
+  color: #fff;
+  border: 1px solid rgba(246, 204, 133, 0.4);
+  transition: background 0.25s, transform 0.25s, box-shadow 0.25s;
+}
+
+.header-cta:hover {
+  background: #c90a25;
+  box-shadow: 0 8px 24px rgba(178, 6, 30, 0.45);
+}
+
+@media (min-width: 860px) {
+  .nav-links { display: flex; }
+  .header-cta { display: inline-flex; }
+}
+
+/* ---------- 21st.dev Magnetic Button wrapper (@bundui) ---------- */
+.magnetic {
+  display: inline-flex;
+  will-change: transform;
+  transition: transform 0.35s var(--ease-out-expo);
+}
+
+/* ---------- 21st.dev Spotlight Card (@ibelick) ---------- */
+.spotlight-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  transition: border-color 0.35s var(--ease-out-expo), transform 0.45s var(--ease-out-expo), box-shadow 0.45s var(--ease-out-expo);
+}
+
+.spotlight-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 3;
+  background: radial-gradient(
+    360px circle at var(--spot-x) var(--spot-y),
+    rgba(246, 204, 133, 0.22),
+    rgba(178, 6, 30, 0.16) 38%,
+    transparent 70%
+  );
+  opacity: var(--spot-alpha);
+  transition: opacity 0.35s ease;
+}
+
+.spotlight-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  pointer-events: none;
+  z-index: 4;
+  background: radial-gradient(
+    260px circle at var(--spot-x) var(--spot-y),
+    rgba(246, 204, 133, 0.85),
+    rgba(178, 6, 30, 0.5) 45%,
+    transparent 72%
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: var(--spot-alpha);
+  transition: opacity 0.35s ease;
+}
+
+.spotlight-card:hover {
+  border-color: var(--line-strong);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.52), 0 0 40px rgba(178, 6, 30, 0.22);
+}
+
+/* ---------- Hero Section (Crimson & Gold Orbital Editorial) ---------- */
+.hero {
+  position: relative;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  padding: 104px 0 64px;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 80% 72% at 68% 42%, rgba(178, 6, 30, 0.78) 0%, rgba(121, 5, 18, 0.55) 40%, rgba(20, 3, 6, 0.92) 78%),
+    var(--bg);
+}
+
+/* Parallax storefront backdrop blended softly into brand crimson */
+.hero-backdrop {
+  position: absolute;
+  inset: -6% 0;
+  z-index: 0;
+  background: url("images/video-poster.jpg") center 32% / cover no-repeat;
+  opacity: 0.16;
+  filter: saturate(0.75) contrast(1.08);
+  mix-blend-mode: luminosity;
+  will-change: transform;
+}
+
+/* Orbital decorative gold rings echoing the logo */
+.hero-orbit {
+  position: absolute;
+  right: -140px;
+  top: 50%;
+  width: min(760px, 95vw);
+  height: min(760px, 95vw);
+  transform: translateY(-50%);
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0.42;
+}
+
+.hero-orbit .ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1px solid rgba(246, 204, 133, 0.34);
+}
+
+.hero-orbit .ring-2 {
+  inset: 10%;
+  border-style: dashed;
+  border-color: rgba(226, 177, 99, 0.28);
+  animation: orbitSpin 56s linear infinite;
+}
+
+.hero-orbit .ring-3 {
+  inset: 22%;
+  border-color: rgba(246, 204, 133, 0.45);
+  box-shadow: inset 0 0 80px rgba(178, 6, 30, 0.45);
+}
+
+.hero-orbit .ring-dot {
+  position: absolute;
+  top: -5px;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--gold-bright);
+  box-shadow: 0 0 18px var(--gold-bright), 0 0 36px var(--crimson);
+}
+
+@keyframes orbitSpin {
+  to { transform: rotate(360deg); }
+}
+
+.hero-grid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 40px;
+  align-items: center;
+}
+
+@media (min-width: 920px) {
+  .hero-grid {
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 56px;
+  }
+}
+
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: rgba(178, 6, 30, 0.38);
+  border: 1px solid rgba(246, 204, 133, 0.42);
+  color: var(--gold-bright);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+  animation: heroRise 0.8s var(--ease-out-expo) both;
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--gold-bright);
+  box-shadow: 0 0 10px var(--gold-bright);
+  animation: pulseDot 2.4s ease-in-out infinite;
+}
+
+@keyframes pulseDot {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.35); opacity: 0.7; }
+}
+
+.hero-title {
+  margin: 0 0 14px;
+  font-family: var(--font-display);
+  font-size: clamp(54px, 9.5vw, 112px);
+  font-weight: 700;
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+  background: var(--grad-gold-text);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 6px 24px rgba(0, 0, 0, 0.45));
+  animation: heroRise 0.95s var(--ease-out-expo) 0.08s both;
+}
+
+.hero-title em {
+  display: block;
+  font-family: var(--font-body);
+  font-style: normal;
+  font-size: clamp(16px, 2.2vw, 22px);
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--ink);
+  margin-top: 12px;
+  -webkit-text-fill-color: var(--ink);
+}
+
+.hero-sub {
+  margin: 0 0 26px;
+  max-width: 52ch;
+  font-size: clamp(16px, 1.8vw, 19px);
+  color: var(--ivory);
+  opacity: 0.92;
+  animation: heroRise 0.95s var(--ease-out-expo) 0.16s both;
+}
+
+.hero-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 30px;
+  animation: heroRise 0.95s var(--ease-out-expo) 0.22s both;
+}
+
+.meta-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(20, 3, 6, 0.62);
+  border: 1px solid var(--line);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ivory);
+  backdrop-filter: blur(10px);
+}
+
+.meta-pill svg {
+  width: 15px;
+  height: 15px;
+  color: var(--gold-bright);
+  flex-shrink: 0;
+}
+
+/* ---------- Instagram-Style CTA Action Row ---------- */
+.ig-cta-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  animation: heroRise 0.95s var(--ease-out-expo) 0.3s both;
+}
+
+.cta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 0 22px;
+  border-radius: 14px;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  transition: transform 0.25s var(--ease-out-expo), box-shadow 0.3s, background 0.3s, border-color 0.3s;
+  white-space: nowrap;
+}
+
+.cta-btn svg {
+  width: 19px;
+  height: 19px;
+  flex-shrink: 0;
+}
+
+.cta-btn.primary {
+  background: var(--grad-gold);
+  color: #2A050A;
+  box-shadow: 0 12px 30px rgba(202, 140, 74, 0.34);
+}
+
+.cta-btn.primary:hover {
+  box-shadow: 0 16px 40px rgba(246, 204, 133, 0.48);
+  filter: brightness(1.06);
+}
+
+.cta-btn.crimson {
+  background: linear-gradient(135deg, #C40924 0%, #8C0715 100%);
+  color: #FFFFFF;
+  border: 1px solid rgba(246, 204, 133, 0.48);
+  box-shadow: 0 12px 30px rgba(178, 6, 30, 0.42);
+}
+
+.cta-btn.crimson:hover {
+  background: linear-gradient(135deg, #DA122F 0%, #A40819 100%);
+  box-shadow: 0 16px 38px rgba(178, 6, 30, 0.56);
+}
+
+.cta-btn.outline {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--ivory);
+  border: 1px solid var(--line-strong);
+  backdrop-filter: blur(12px);
+}
+
+.cta-btn.outline:hover {
+  background: rgba(246, 204, 133, 0.14);
+  border-color: var(--gold-bright);
+}
+
+/* Quick maps bar under CTA (like IG profile link chips) */
+.quick-links-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  font-size: 13px;
+  color: var(--muted);
+  animation: heroRise 0.95s var(--ease-out-expo) 0.36s both;
+}
+
+.quick-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: rgba(38, 7, 12, 0.65);
+  color: var(--gold-bright);
+  font-weight: 600;
+  font-size: 12.5px;
+  transition: background 0.25s, border-color 0.25s, transform 0.25s;
+}
+
+.quick-chip:hover {
+  background: rgba(246, 204, 133, 0.16);
+  border-color: var(--gold-bright);
+  transform: translateY(-1px);
+}
+
+/* ---------- Hero Brand Medallion ---------- */
+.hero-visual {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  animation: heroRise 1.05s var(--ease-out-expo) 0.2s both;
+}
+
+.medallion-stage {
+  position: relative;
+  width: min(390px, 82vw);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  will-change: transform;
+}
+
+.medallion-glow {
+  position: absolute;
+  inset: -12%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(246, 204, 133, 0.30) 0%, rgba(178, 6, 30, 0.55) 42%, transparent 72%);
+  filter: blur(26px);
+  animation: breathGlow 6s ease-in-out infinite alternate;
+}
+
+@keyframes breathGlow {
+  from { transform: scale(0.95); opacity: 0.72; }
+  to { transform: scale(1.06); opacity: 1; }
+}
+
+.medallion-ring-outer {
+  position: absolute;
+  inset: -10px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(246, 204, 133, 0.5);
+  border-top-color: transparent;
+  border-bottom-color: transparent;
+  animation: orbitSpin 28s linear infinite reverse;
+}
+
+.medallion-ring-tilt {
+  position: absolute;
+  inset: -24px;
+  border-radius: 50%;
+  border: 1px solid rgba(246, 204, 133, 0.36);
+  transform: rotateX(70deg) rotateZ(-18deg);
+  pointer-events: none;
+}
+
+.medallion-logo {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--gold);
+  box-shadow:
+    0 32px 80px rgba(0, 0, 0, 0.65),
+    0 0 0 10px rgba(178, 6, 30, 0.24),
+    inset 0 0 24px rgba(0, 0, 0, 0.25);
+  transition: transform 0.6s var(--ease-out-expo);
+}
+
+.medallion-stage:hover .medallion-logo {
+  transform: scale(1.03);
+}
+
+.medallion-badge {
+  position: absolute;
+  bottom: 14px;
+  left: -8px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  border-radius: 16px;
+  background: rgba(20, 3, 6, 0.9);
+  border: 1px solid var(--line-strong);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.55);
+}
+
+.medallion-badge strong {
+  display: block;
+  font-size: 13px;
+  color: var(--gold-bright);
+  line-height: 1.2;
+}
+
+.medallion-badge span {
+  display: block;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.hero-stats-pill {
+  position: absolute;
+  top: 22px;
+  right: -4px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--grad-crimson);
+  border: 1px solid var(--gold);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--gold-bright);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+}
+
+@keyframes heroRise {
+  from { opacity: 0; transform: translateY(26px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ---------- Infinite Marquee Ticker (Refero fashion editorial) ---------- */
+.marquee {
+  position: relative;
+  z-index: 3;
+  overflow: hidden;
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: linear-gradient(90deg, #680410 0%, #9E061A 50%, #680410 100%);
+  padding: 14px 0;
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 28s linear infinite;
+}
+
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+.marquee-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 28px;
+  padding-right: 28px;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ivory);
+  white-space: nowrap;
+}
+
+.marquee-star {
+  color: var(--gold-bright);
+  font-size: 15px;
+}
+
+@keyframes marqueeScroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* ---------- Section Headings ---------- */
+.section {
+  position: relative;
+  padding: 88px 0;
+}
+
+.section-head {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 40px;
+}
+
+@media (min-width: 780px) {
+  .section-head.split {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+}
+
+.section-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold-bright);
+}
+
+.section-kicker::before {
+  content: "";
+  width: 28px;
+  height: 1.5px;
+  background: var(--grad-gold);
+}
+
+.section-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(36px, 5vw, 56px);
+  font-weight: 700;
+  line-height: 1.02;
+  color: var(--ink);
+}
+
+.section-desc {
+  margin: 0;
+  max-width: 48ch;
+  color: var(--muted);
+  font-size: 15.5px;
+}
+
+/* ---------- Reveal Animation ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.85s var(--ease-out-expo), transform 0.85s var(--ease-out-expo);
+  transition-delay: calc(var(--i, 0) * 75ms);
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ---------- Highlights / Value Strip (Spotlight Cards) ---------- */
+.highlights-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 18px;
+  margin-top: 28px;
+}
+
+.highlight-card {
+  padding: 26px 24px;
+}
+
+.highlight-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 16px;
+  background: linear-gradient(135deg, rgba(178, 6, 30, 0.7), rgba(121, 5, 18, 0.9));
+  border: 1px solid rgba(246, 204, 133, 0.45);
+  color: var(--gold-bright);
+}
+
+.highlight-icon svg { width: 22px; height: 22px; }
+
+.highlight-card h3 {
+  margin: 0 0 6px;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.highlight-card p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+/* ---------- Lookbook Gallery (Asymmetric Editorial + Spotlight) ---------- */
+.lookbook-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+@media (min-width: 820px) {
+  .lookbook-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+}
+
+.look-card {
+  margin: 0;
+  padding: 0;
+  border-radius: var(--radius);
+  background: var(--surface-solid);
+  cursor: pointer;
+}
+
+.look-media {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background: #f5f2ed;
+}
+
+.look-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.8s var(--ease-out-expo), filter 0.5s ease;
+}
+
+.look-card:hover .look-media img {
+  transform: scale(1.07);
+}
+
+.look-tag {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 2;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(20, 3, 6, 0.82);
+  border: 1px solid rgba(246, 204, 133, 0.5);
+  color: var(--gold-bright);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  backdrop-filter: blur(8px);
+}
+
+.look-caption {
+  padding: 16px 18px 18px;
+  position: relative;
+  z-index: 2;
+  background: linear-gradient(180deg, rgba(38, 7, 12, 0.92), rgba(20, 3, 6, 0.98));
+  border-top: 1px solid var(--line);
+}
+
+.look-caption h3 {
+  margin: 0 0 4px;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.look-caption p {
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+/* ---------- Storefront Showcase Banner ---------- */
+.storefront-band {
+  padding: 0;
+}
+
+.storefront-card {
+  display: grid;
+  grid-template-columns: 1fr;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+}
+
+@media (min-width: 860px) {
+  .storefront-card {
+    grid-template-columns: 1.05fr 0.95fr;
+  }
+}
+
+.storefront-media {
+  position: relative;
+  min-height: 300px;
+  max-height: 460px;
+  overflow: hidden;
+}
+
+.storefront-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 42%;
+  transition: transform 0.9s var(--ease-out-expo);
+}
+
+.storefront-card:hover .storefront-media img {
+  transform: scale(1.04);
+}
+
+.storefront-copy {
+  padding: 36px 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+  background: var(--grad-crimson);
+}
+
+@media (min-width: 860px) {
+  .storefront-copy {
+    padding: 48px 46px;
+  }
+}
+
+.storefront-copy h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(32px, 4vw, 44px);
+  line-height: 1.04;
+  color: var(--gold-bright);
+}
+
+.storefront-copy p {
+  margin: 0;
+  color: var(--ivory);
+  font-size: 15.5px;
+}
+
+.storefront-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 6px;
+}
+
+/* ---------- Contacts & Interactive Maps Section ---------- */
+.contacts-section {
+  background:
+    radial-gradient(900px 600px at 85% 20%, rgba(178, 6, 30, 0.25), transparent 60%),
+    linear-gradient(180deg, transparent, rgba(12, 2, 4, 0.65));
+}
+
+.contacts-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  align-items: stretch;
+}
+
+@media (min-width: 960px) {
+  .contacts-grid {
+    grid-template-columns: 0.92fr 1.08fr;
+    gap: 28px;
+  }
+}
+
+.contact-panel {
+  padding: 32px 26px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+@media (min-width: 600px) {
+  .contact-panel { padding: 38px 34px; }
+}
+
+.contact-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.contact-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.contact-ico {
+  width: 44px;
+  height: 44px;
+  border-radius: 13px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(178, 6, 30, 0.42);
+  border: 1px solid rgba(246, 204, 133, 0.42);
+  color: var(--gold-bright);
+  transition: transform 0.3s var(--ease-out-expo), background 0.3s;
+}
+
+.contact-row:hover .contact-ico {
+  transform: scale(1.06) rotate(-4deg);
+  background: var(--crimson);
+}
+
+.contact-ico svg { width: 20px; height: 20px; }
+
+.contact-lbl {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold-bright);
+  margin-bottom: 2px;
+}
+
+.contact-val {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.45;
+}
+
+.contact-val a:hover {
+  color: var(--gold-bright);
+  text-decoration: underline;
+}
+
+.contact-val small {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+/* Instagram-style stacked action buttons inside contacts card */
+.contact-cta-stack {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+@media (min-width: 520px) {
+  .contact-cta-stack .cta-split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+}
+
+.cta-split {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+/* ---------- Interactive Map Switcher Card ---------- */
+.map-panel {
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+  gap: 16px;
+}
+
+.map-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.map-tab-group {
+  display: inline-flex;
+  padding: 4px;
+  border-radius: 14px;
+  background: rgba(12, 2, 4, 0.72);
+  border: 1px solid var(--line);
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.map-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 14px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+  transition: background 0.25s, color 0.25s, box-shadow 0.25s;
+}
+
+.map-tab .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.map-tab[data-map="google"] .dot { background: #EA4335; }
+.map-tab[data-map="yandex"] .dot { background: #FFCC00; }
+.map-tab[data-map="2gis"] .dot { background: #6DB33F; }
+
+.map-tab.active {
+  background: var(--grad-crimson);
+  color: var(--ink);
+  box-shadow: 0 6px 18px rgba(178, 6, 30, 0.4);
+  border: 1px solid rgba(246, 204, 133, 0.45);
+}
+
+.map-frame-wrap {
+  position: relative;
+  flex: 1;
+  min-height: 360px;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: #1B070A;
+}
+
+.map-frame-wrap iframe {
+  width: 100%;
+  height: 100%;
+  min-height: 360px;
+  border: 0;
+  display: block;
+}
+
+.map-fallback-card {
+  position: absolute;
+  inset: 0;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 32px 24px;
+  gap: 14px;
+  background:
+    radial-gradient(circle at 50% 40%, rgba(178, 6, 30, 0.45), rgba(20, 3, 6, 0.94) 70%),
+    url("images/video-poster.jpg") center/cover no-repeat;
+}
+
+.map-fallback-card.active {
+  display: flex;
+}
+
+.map-fallback-card h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 32px;
+  color: var(--gold-bright);
+}
+
+.map-fallback-card p {
+  margin: 0;
+  max-width: 36ch;
+  color: var(--ivory);
+  font-size: 14.5px;
+}
+
+.map-links-footer {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+@media (max-width: 560px) {
+  .map-links-footer {
+    grid-template-columns: 1fr;
+  }
+}
+
+.map-direct-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--line);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ivory);
+  transition: background 0.25s, border-color 0.25s, transform 0.25s;
+}
+
+.map-direct-link:hover {
+  background: rgba(246, 204, 133, 0.14);
+  border-color: var(--gold-bright);
+  transform: translateY(-2px);
+}
+
+.map-direct-link svg {
+  width: 15px;
+  height: 15px;
+  color: var(--gold-bright);
+}
+
+/* ---------- Lightbox Modal ---------- */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 150;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(10, 2, 4, 0.92);
+  backdrop-filter: blur(14px);
+}
+
+.lightbox.open {
+  display: flex;
+  animation: fadeIn 0.25s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.lightbox-inner {
+  position: relative;
+  max-width: 720px;
+  width: 100%;
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--line-strong);
+  background: var(--surface-solid);
+  box-shadow: 0 32px 90px rgba(0, 0, 0, 0.75);
+}
+
+.lightbox-inner img {
+  width: 100%;
+  max-height: 70vh;
+  object-fit: contain;
+  background: #f5f2ed;
+}
+
+.lightbox-meta {
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.lightbox-meta strong {
+  display: block;
+  font-size: 17px;
+  color: var(--gold-bright);
+}
+
+.lightbox-meta span {
+  font-size: 13.5px;
+  color: var(--muted);
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(20, 3, 6, 0.85);
+  border: 1px solid var(--gold);
+  color: var(--gold-bright);
+  font-size: 20px;
+  z-index: 2;
+}
+
+.lightbox-close:hover {
+  background: var(--crimson);
+  color: #fff;
+}
+
+/* ---------- Footer ---------- */
+footer {
+  position: relative;
+  z-index: 2;
+  border-top: 1px solid var(--line);
+  padding: 40px 0 110px;
+  background: rgba(12, 2, 4, 0.85);
+}
+
+@media (min-width: 780px) {
+  footer { padding-bottom: 48px; }
+}
+
+.footer-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 14px;
+}
+
+.footer-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--gold-bright);
+}
+
+.footer-brand img {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1.5px solid var(--gold);
+}
+
+.footer-note {
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 18px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.footer-links a:hover {
+  color: var(--gold-bright);
+}
+
+/* ---------- Mobile Sticky Instagram-Style CTA Dock ---------- */
+.mobile-dock {
+  position: fixed;
+  left: 12px;
+  right: 12px;
+  bottom: max(12px, env(safe-area-inset-bottom));
+  z-index: 95;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  padding: 8px;
+  border-radius: 18px;
+  background: rgba(20, 3, 6, 0.92);
+  border: 1px solid var(--line-strong);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.72);
+}
+
+.mobile-dock a {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 8px 6px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--ivory);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.mobile-dock a.dock-primary {
+  background: var(--grad-gold);
+  color: #2A050A;
+}
+
+.mobile-dock svg { width: 18px; height: 18px; }
+
+@media (min-width: 780px) {
+  .mobile-dock { display: none; }
+}
+
+/* ---------- Mobile Spacing ---------- */
+@media (max-width: 520px) {
+  .section { padding: 64px 0; }
+  .hero { padding: 92px 0 54px; }
+  .lookbook-grid { gap: 12px; }
+  .look-caption { padding: 12px 12px 14px; }
+  .look-caption h3 { font-size: 14px; }
+  .look-caption p { font-size: 12px; }
+  .ig-cta-group .cta-btn { width: 100%; }
+  .ig-cta-group .magnetic { width: 100%; }
+  .medallion-badge { left: 4px; bottom: 8px; padding: 8px 12px; }
+  .hero-stats-pill { right: 4px; top: 8px; }
+}
+
+/* ---------- Reduced Motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .marquee-track,
+  .hero-orbit .ring-2,
+  .medallion-ring-outer,
+  .medallion-glow,
+  .status-dot { animation: none !important; }
+  .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+  .spotlight-card::before,
+  .spotlight-card::after { display: none; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; }
+}
+</style>
+</head>
+<body>
+
+<div class="scroll-rail" id="scrollRail" aria-hidden="true"></div>
+<div class="ambient-stars" aria-hidden="true"></div>
+
+<!-- ==================== HEADER ==================== -->
+<header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <a href="#hero" class="brand-mark" aria-label="Планета — на главную">
+      <img src="images/avatar.jpg" alt="Логотип Планета" width="40" height="40" />
+      <span>
+        ПЛАНЕТА
+        <span class="brand-sub" data-i18n="brandSub">ПАВЛОДАР</span>
+      </span>
+    </a>
+
+    <nav class="nav-links" aria-label="Основная навигация">
+      <a href="#benefits" data-i18n="navAbout">О магазине</a>
+      <a href="#gallery" data-i18n="navGallery">Ассортимент</a>
+      <a href="#contacts" data-i18n="navContacts">Карты и контакты</a>
+      <a href="https://www.instagram.com/planeta_pvl14/" target="_blank" rel="noopener">Instagram</a>
+    </nav>
+
+    <div class="header-actions">
+      <div class="lang-switch" role="group" aria-label="Выбор языка">
+        <button type="button" class="active" data-lang="ru" aria-pressed="true">RU</button>
+        <button type="button" data-lang="kk" aria-pressed="false">KZ</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <a href="https://wa.me/77476048960?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%83%D1%82%D0%BE%D1%87%D0%BD%D0%B8%D1%82%D1%8C%20%D0%BD%D0%B0%D0%BB%D0%B8%D1%87%D0%B8%D0%B5%20%D0%B8%20%D1%80%D0%B0%D0%B7%D0%BC%D0%B5%D1%80%D1%8B%20%D0%B2%20%C2%AB%D0%9F%D0%BB%D0%B0%D0%BD%D0%B5%D1%82%D0%B5%C2%BB." target="_blank" rel="noopener" class="header-cta">
+        <span data-i18n="headerCta">WhatsApp</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- ==================== HERO ==================== -->
+  <section class="hero" id="hero">
+    <div class="hero-backdrop" id="heroBackdrop" aria-hidden="true"></div>
+    <div class="hero-orbit" id="heroOrbit" aria-hidden="true">
+      <div class="ring"></div>
+      <div class="ring ring-2"><span class="ring-dot"></span></div>
+      <div class="ring ring-3"></div>
+    </div>
+
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <div class="hero-eyebrow">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span data-i18n="heroEyebrow">Открыты ежедневно • 09:00–20:00</span>
+        </div>
+
+        <h1 class="hero-title">
+          <span data-i18n="heroTitle">Планета</span>
+          <em data-i18n="heroTagline">Одежда • Обувь • Для всей семьи</em>
+        </h1>
+
+        <p class="hero-sub" data-i18n="heroSub">
+          Уютный магазин для всей семьи в Павлодаре. Привозы каждую неделю: куртки, джинсы, обувь, одежда для дома и подарки. Размеры и наличие подскажем в WhatsApp или Instagram Direct.
+        </p>
+
+        <div class="hero-meta-row">
+          <span class="meta-pill">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span data-i18n="metaAddress">ТД «Саяхат», 1 этаж</span>
+          </span>
+          <span class="meta-pill">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            <span data-i18n="metaHours">09:00–20:00 ежедневно</span>
+          </span>
+        </div>
+
+        <!-- Instagram-style CTA row: 1) Call / WhatsApp  2) Google Maps  3) Instagram -->
+        <div class="ig-cta-group">
+          <div class="magnetic">
+            <a href="https://wa.me/77476048960?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%83%D1%82%D0%BE%D1%87%D0%BD%D0%B8%D1%82%D1%8C%20%D0%BD%D0%B0%D0%BB%D0%B8%D1%87%D0%B8%D0%B5%20%D0%B8%20%D1%80%D0%B0%D0%B7%D0%BC%D0%B5%D1%80%D1%8B%20%D0%B2%20%C2%AB%D0%9F%D0%BB%D0%B0%D0%BD%D0%B5%D1%82%D0%B5%C2%BB." target="_blank" rel="noopener" class="cta-btn primary">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z"/></svg>
+              <span data-i18n="ctaWa">WhatsApp / Написать</span>
+            </a>
+          </div>
+
+          <div class="magnetic">
+            <a href="https://www.google.com/maps/@52.2999931,76.9693507,20.02z?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener" class="cta-btn crimson">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+              <span data-i18n="ctaMaps">Google Maps</span>
+            </a>
+          </div>
+
+          <div class="magnetic">
+            <a href="https://www.instagram.com/planeta_pvl14/" target="_blank" rel="noopener" class="cta-btn outline">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37Z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+              <span>Instagram</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="quick-links-bar">
+          <span data-i18n="quickOpen">Быстрый переход:</span>
+          <a class="quick-chip" href="tel:+77476048960">☎ +7 747 604 8960</a>
+          <a class="quick-chip" href="https://2gis.kz/pavlodar/inside/15622496862601244/firm/70000001063376437?m=76.970256%2C52.299945%2F20.03" target="_blank" rel="noopener">2ГИС</a>
+          <a class="quick-chip" href="https://yandex.kz/maps/190/pavlodar/?ll=76.969568%2C52.299992&mode=poi&poi%5Bpoint%5D=76.969676%2C52.300002&poi%5Buri%5D=ymapsbm1%3A%2F%2Forg%3Foid%3D116230742940&tab=inside&z=19.46" target="_blank" rel="noopener" data-i18n="yandexShort">Яндекс Карты</a>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="medallion-stage" id="heroMedallion">
+          <div class="medallion-glow" aria-hidden="true"></div>
+          <div class="medallion-ring-outer" aria-hidden="true"></div>
+          <div class="medallion-ring-tilt" aria-hidden="true"></div>
+          <img class="medallion-logo" src="images/avatar.jpg" alt="Фирменный знак магазина Планета — одежда и обувь для всей семьи, Павлодар" width="390" height="390" />
+          <div class="hero-stats-pill" data-i18n="badgeWeekly">Привозы каждую неделю</div>
+          <div class="medallion-badge">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#F6CC85" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            <div>
+              <strong data-i18n="badgeFloor">ТД «Саяхат», 1 этаж</strong>
+              <span data-i18n="badgeStreet">Привокзальная пл., 1А</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== MARQUEE TICKER ==================== -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track">
+      <span class="marquee-item"><span data-i18n="mq1">Одежда и обувь для всей семьи</span><span class="marquee-star">✦</span></span>
+      <span class="marquee-item"><span data-i18n="mq2">Привозы каждую неделю</span><span class="marquee-star">✦</span></span>
+      <span class="marquee-item"><span data-i18n="mq3">ТД «Саяхат» • 1 этаж</span><span class="marquee-star">✦</span></span>
+      <span class="marquee-item"><span data-i18n="mq4">09:00–20:00 ежедневно</span><span class="marquee-star">✦</span></span>
+      <span class="marquee-item"><span data-i18n="mq5">@planeta_pvl14 • Павлодар</span><span class="marquee-star">✦</span></span>
+      <!-- duplicate for seamless loop -->
+      <span class="marquee-item"><span data-i18n="mq1">Одежда и обувь для всей семьи</span><span class="marquee-star">✦</span></span>
+      <span class="marquee-item"><span data-i18n="mq2">Привозы каждую неделю</span><span class="marquee-star">✦</span></span>
+      <span class="marquee-item"><span data-i18n="mq3">ТД «Саяхат» • 1 этаж</span><span class="marquee-star">✦</span></span>
+      <span class="marquee-item"><span data-i18n="mq4">09:00–20:00 ежедневно</span><span class="marquee-star">✦</span></span>
+      <span class="marquee-item"><span data-i18n="mq5">@planeta_pvl14 • Павлодар</span><span class="marquee-star">✦</span></span>
+    </div>
+  </div>
+
+  <!-- ==================== BENEFITS (21st.dev Spotlight Cards) ==================== -->
+  <section class="section" id="benefits">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <span class="section-kicker" data-i18n="benKicker">Почему выбирают нас</span>
+          <h2 class="section-title" data-i18n="benTitle">Всё для гардероба семьи</h2>
+        </div>
+      </div>
+
+      <div class="highlights-grid">
+        <article class="spotlight-card highlight-card reveal" style="--i:0">
+          <div class="highlight-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.38 3.46 16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23Z"/></svg>
+          </div>
+          <h3 data-i18n="ben1Title">Привозы каждую неделю</h3>
+          <p data-i18n="ben1Desc">Регулярно обновляем ассортимент: сезонные куртки, джинсы, обувь, уютная домашняя одежда и новинки.</p>
+        </article>
+
+        <article class="spotlight-card highlight-card reveal" style="--i:1">
+          <div class="highlight-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <h3 data-i18n="ben2Title">Для всей семьи</h3>
+          <p data-i18n="ben2Desc">Мужской, женский и детский отделы в одном месте — легко собрать образ и подарки за один визит.</p>
+        </article>
+
+        <article class="spotlight-card highlight-card reveal" style="--i:2">
+          <div class="highlight-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <h3 data-i18n="ben3Title">Удобно добраться</h3>
+          <p data-i18n="ben3Desc">Напротив ж/д вокзала — Привокзальная площадь, 1А, ТД «Саяхат», 1 этаж. Работаем без выходных.</p>
+        </article>
+
+        <article class="spotlight-card highlight-card reveal" style="--i:3">
+          <div class="highlight-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          </div>
+          <h3 data-i18n="ben4Title">Размеры — за минуту</h3>
+          <p data-i18n="ben4Desc">Напишите нам в WhatsApp или Instagram Direct @planeta_pvl14 — уточним наличие моделей и размеров.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== LOOKBOOK GALLERY ==================== -->
+  <section class="section" id="gallery" aria-label="Ассортимент из Instagram">
+    <div class="container">
+      <div class="section-head split reveal">
+        <div>
+          <span class="section-kicker" data-i18n="galKicker">@planeta_pvl14 • Витрина</span>
+          <h2 class="section-title" data-i18n="galTitle">Свежие фото из Instagram</h2>
+        </div>
+        <div class="magnetic">
+          <a href="https://www.instagram.com/planeta_pvl14/" target="_blank" rel="noopener" class="cta-btn outline">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37Z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            <span data-i18n="galAll">Все 129+ постов</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="lookbook-grid">
+        <figure class="spotlight-card look-card reveal" style="--i:0" tabindex="0" role="button" data-img="images/gallery-1.jpg" data-title-ru="Махровые халаты" data-title-kk="Махровый халаттар" data-title-en="Plush Bathrobes" data-desc-ru="Мягкие халаты в трёх расцветках с золотистой окантовкой" data-desc-kk="Алтын жиекті, үш түсті жұмсақ халаттар" data-desc-en="Soft bathrobes in three colors with gold trim">
+          <div class="look-media">
+            <span class="look-tag" data-i18n="tagHome">Для дома</span>
+            <img src="images/gallery-1.jpg" alt="Махровые халаты в кремовом, синем и чёрном цветах с золотистой отделкой" loading="lazy" decoding="async" />
+          </div>
+          <figcaption class="look-caption">
+            <h3 data-i18n="item1Title">Махровые халаты</h3>
+            <p data-i18n="item1Desc">Кремовый, тёмно-синий и чёрный с золотистой каймой</p>
+          </figcaption>
+        </figure>
+
+        <figure class="spotlight-card look-card reveal" style="--i:1" tabindex="0" role="button" data-img="images/gallery-4.jpg" data-title-ru="Утеплённые брюки" data-title-kk="Жылытылған шалбар" data-title-en="Fleece-Lined Trousers" data-desc-ru="Чёрные брюки клёш с мягким тёплым подкладом на каждый день" data-desc-kk="Күнделікті киюге арналған, жұмсақ жылы астары бар қара шалбар" data-desc-en="Black flared trousers with soft warm fleece lining">
+          <div class="look-media">
+            <span class="look-tag" data-i18n="tagWarm">Тёплая коллекция</span>
+            <img src="images/gallery-4.jpg" alt="Чёрные утеплённые брюки клёш с флисовой подкладкой" loading="lazy" decoding="async" />
+          </div>
+          <figcaption class="look-caption">
+            <h3 data-i18n="item2Title">Утеплённые брюки</h3>
+            <p data-i18n="item2Desc">Тёплый флисовый подклад и высокая посадка</p>
+          </figcaption>
+        </figure>
+
+        <figure class="spotlight-card look-card reveal" style="--i:2" tabindex="0" role="button" data-img="images/gallery-5.jpg" data-title-ru="Базовые футболки" data-title-kk="Базалық футболкалар" data-title-en="Essential T-Shirts" data-desc-ru="Белая повседневная футболка — размеры уточняйте в Direct" data-desc-kk="Күнделікті ақ футболка — өлшемдерін Direct-тен сұраңыз" data-desc-en="White everyday T-shirt — ask sizes in Direct">
+          <div class="look-media">
+            <span class="look-tag" data-i18n="tagBase">База</span>
+            <img src="images/gallery-5.jpg" alt="Белая спортивная футболка" loading="lazy" decoding="async" />
+          </div>
+          <figcaption class="look-caption">
+            <h3 data-i18n="item3Title">Базовые футболки</h3>
+            <p data-i18n="item3Desc">На каждый день и для активного отдыха</p>
+          </figcaption>
+        </figure>
+
+        <figure class="spotlight-card look-card reveal" style="--i:3" tabindex="0" role="button" data-img="images/gallery-7.jpg" data-title-ru="Халат с капюшоном" data-title-kk="Капюшонды халат" data-title-en="Hooded Fleece Robe" data-desc-ru="Уютный плюшевый халат бордово-сливового оттенка с белыми сердцами" data-desc-kk="Ақ жүрекше өрнегі бар, бордо-қараөрік түсті жұмсақ плюш халат" data-desc-en="Cozy plum plush hooded robe with white heart pattern">
+          <div class="look-media">
+            <span class="look-tag" data-i18n="tagCozy">Уют</span>
+            <img src="images/gallery-7.jpg" alt="Плюшевый халат с капюшоном и принтом сердца" loading="lazy" decoding="async" />
+          </div>
+          <figcaption class="look-caption">
+            <h3 data-i18n="item4Title">Халат с капюшоном</h3>
+            <p data-i18n="item4Desc">Мягкий плюш с принтом «сердца» и поясом</p>
+          </figcaption>
+        </figure>
+
+        <figure class="spotlight-card look-card reveal" style="--i:4" tabindex="0" role="button" data-img="images/gallery-6.jpg" data-title-ru="Нижнее бельё" data-title-kk="Іш киімдер" data-title-en="Lingerie & Basics" data-desc-ru="Базовые модели, нежное кружево и яркие оттенки в отделе ТД «Саяхат»" data-desc-kk="«Саяхат» СҮ бөліміндегі базалық, шілтерлі және ашық түсті үлгілер" data-desc-en="Everyday basics, lace styles and bright shades at Sayakhat mall">
+          <div class="look-media">
+            <span class="look-tag" data-i18n="tagLingerie">В зале</span>
+            <img src="images/gallery-6.jpg" alt="Витрина отдела нижнего белья в магазине Планета, ТД Саяхат" loading="lazy" decoding="async" />
+          </div>
+          <figcaption class="look-caption">
+            <h3 data-i18n="item5Title">Нижнее бельё</h3>
+            <p data-i18n="item5Desc">Базовые и кружевные модели в наличии в зале</p>
+          </figcaption>
+        </figure>
+
+        <figure class="spotlight-card look-card reveal" style="--i:5" tabindex="0" role="button" data-img="images/gallery-2.jpg" data-title-ru="Подарки и игрушки" data-title-kk="Сыйлықтар мен ойыншықтар" data-title-en="Gifts & Toys" data-desc-ru="Куклы и подарочные наборы для детей в нашем отделе" data-desc-kk="Дүкенімізде балаларға арналған қуыршақтар мен сыйлық жинақтары" data-desc-en="Dolls and gift ideas for kids in our store">
+          <div class="look-media">
+            <span class="look-tag" data-i18n="tagKids">Детям</span>
+            <img src="images/gallery-2.jpg" alt="Кукла в розовом пушистом платье в подарочной коробке" loading="lazy" decoding="async" />
+          </div>
+          <figcaption class="look-caption">
+            <h3 data-i18n="item6Title">Подарки и игрушки</h3>
+            <p data-i18n="item6Desc">Приятные подарки для маленьких гостей</p>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== STOREFRONT BANNER ==================== -->
+  <section class="section storefront-band">
+    <div class="container">
+      <div class="spotlight-card storefront-card reveal">
+        <div class="storefront-media">
+          <img src="images/video-poster.jpg" alt="Вход в магазин Планета одежды и обуви в ТД Саяхат, Павлодар, напротив трамвайной линии" loading="lazy" decoding="async" />
+        </div>
+        <div class="storefront-copy">
+          <span class="section-kicker" data-i18n="sfKicker">Как нас узнать</span>
+          <h3 data-i18n="sfTitle">ТД «Саяхат», 1 этаж — прямо у остановки</h3>
+          <p data-i18n="sfDesc">
+            Нас легко найти напротив железнодорожного вокзала Павлодара по вывеске «ПЛАНЕТА ОДЕЖДЫ И ОБУВИ» на здании ТД «Саяхат». Заходите на примерку всей семьёй каждый день с 09:00 до 20:00.
+          </p>
+          <div class="storefront-actions">
+            <div class="magnetic">
+              <a href="https://2gis.kz/pavlodar/inside/15622496862601244/firm/70000001063376437?m=76.970256%2C52.299945%2F20.03" target="_blank" rel="noopener" class="cta-btn primary">
+                <span data-i18n="sfBtn2gis">Открыть в 2ГИС</span>
+              </a>
+            </div>
+            <div class="magnetic">
+              <a href="tel:+77476048960" class="cta-btn outline">
+                <span data-i18n="sfBtnCall">Позвонить</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CONTACTS & MAPS (Google, Яндекс, 2ГИС) ==================== -->
+  <section class="section contacts-section" id="contacts" aria-label="Контакты и карты">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="section-kicker" data-i18n="conKicker">Маршрут и связь</span>
+        <h2 class="section-title" data-i18n="conTitle">Как к нам приехать</h2>
+      </div>
+
+      <div class="contacts-grid">
+        <!-- Contact Card -->
+        <div class="spotlight-card contact-panel reveal" style="--i:0">
+          <div class="contact-rows">
+            <div class="contact-row">
+              <div class="contact-ico">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              </div>
+              <div>
+                <div class="contact-lbl" data-i18n="lblAddr">Адрес</div>
+                <div class="contact-val">
+                  <span data-i18n="valAddr">г. Павлодар, Привокзальная площадь, 1А, 140000</span>
+                  <small data-i18n="valFloor">ТД «Саяхат», 1 этаж (напротив ж/д вокзала)</small>
+                </div>
+              </div>
+            </div>
+
+            <div class="contact-row">
+              <div class="contact-ico">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              </div>
+              <div>
+                <div class="contact-lbl" data-i18n="lblHours">Режим работы</div>
+                <div class="contact-val" data-i18n="valHours">Ежедневно с 09:00 до 20:00</div>
+              </div>
+            </div>
+
+            <div class="contact-row">
+              <div class="contact-ico">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </div>
+              <div>
+                <div class="contact-lbl" data-i18n="lblPhone">Телефон / WhatsApp</div>
+                <div class="contact-val">
+                  <a href="tel:+77476048960">+7 747 604 8960</a>
+                  <small data-i18n="phoneHint">Позвоните или напишите в WhatsApp</small>
+                </div>
+              </div>
+            </div>
+
+            <div class="contact-row">
+              <div class="contact-ico">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37Z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+              </div>
+              <div>
+                <div class="contact-lbl">Instagram</div>
+                <div class="contact-val">
+                  <a href="https://www.instagram.com/planeta_pvl14/" target="_blank" rel="noopener">@planeta_pvl14</a>
+                  <small data-i18n="igHint">Новинки и наличие размеров — в Direct</small>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="contact-cta-stack">
+            <div class="magnetic" style="width:100%">
+              <a href="https://wa.me/77476048960?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%83%D1%82%D0%BE%D1%87%D0%BD%D0%B8%D1%82%D1%8C%20%D0%BD%D0%B0%D0%BB%D0%B8%D1%87%D0%B8%D0%B5%20%D0%B8%20%D1%80%D0%B0%D0%B7%D0%BC%D0%B5%D1%80%D1%8B%20%D0%B2%20%C2%AB%D0%9F%D0%BB%D0%B0%D0%BD%D0%B5%D1%82%D0%B5%C2%BB." target="_blank" rel="noopener" class="cta-btn primary" style="width:100%">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z"/></svg>
+                <span data-i18n="btnWa">Написать в WhatsApp</span>
+              </a>
+            </div>
+            <div class="cta-split">
+              <a href="tel:+77476048960" class="cta-btn crimson">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                <span data-i18n="btnCall">Позвонить</span>
+              </a>
+              <a href="https://www.instagram.com/planeta_pvl14/" target="_blank" rel="noopener" class="cta-btn outline">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37Z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                <span>Instagram</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Map Switcher: Google Maps / Яндекс Карты / 2ГИС -->
+        <div class="spotlight-card map-panel reveal" style="--i:1">
+          <div class="map-tabs">
+            <div class="map-tab-group" role="tablist" aria-label="Выбор карты">
+              <button type="button" class="map-tab active" role="tab" aria-selected="true" data-map="google">
+                <span class="dot" aria-hidden="true"></span>
+                Google Maps
+              </button>
+              <button type="button" class="map-tab" role="tab" aria-selected="false" data-map="yandex">
+                <span class="dot" aria-hidden="true"></span>
+                <span data-i18n="tabYandex">Яндекс Карты</span>
+              </button>
+              <button type="button" class="map-tab" role="tab" aria-selected="false" data-map="2gis">
+                <span class="dot" aria-hidden="true"></span>
+                2ГИС
+              </button>
+            </div>
+          </div>
+
+          <div class="map-frame-wrap">
+            <iframe
+              id="mapIframe"
+              title="Карта расположения магазина Планета — ТД Саяхат, Павлодар"
+              src="https://maps.google.com/maps?q=52.2999931,76.9693507&amp;z=19&amp;output=embed&amp;hl=ru"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              allowfullscreen></iframe>
+
+            <!-- 2GIS blocks generic cross-origin iframes; provide a rich branded launcher card -->
+            <div class="map-fallback-card" id="gisCard">
+              <h3>2ГИС • ТД «Саяхат»</h3>
+              <p data-i18n="gisDesc">
+                г. Павлодар, Привокзальная площадь, 1А, 1 этаж (140006/S00T7K6). Постройте удобный маршрут на авто, пешком или на трамвае прямо в приложении 2ГИС.
+              </p>
+              <div class="magnetic">
+                <a href="https://2gis.kz/pavlodar/inside/15622496862601244/firm/70000001063376437?m=76.970256%2C52.299945%2F20.03" target="_blank" rel="noopener" class="cta-btn primary">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+                  <span data-i18n="gisOpenBtn">Открыть маршрут в 2ГИС</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div class="map-links-footer">
+            <a class="map-direct-link" href="https://www.google.com/maps/@52.2999931,76.9693507,20.02z?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+              Google Maps
+            </a>
+            <a class="map-direct-link" href="https://2gis.kz/pavlodar/inside/15622496862601244/firm/70000001063376437?m=76.970256%2C52.299945%2F20.03" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              2ГИС
+            </a>
+            <a class="map-direct-link" href="https://yandex.kz/maps/190/pavlodar/?ll=76.969568%2C52.299992&mode=poi&poi%5Bpoint%5D=76.969676%2C52.300002&poi%5Buri%5D=ymapsbm1%3A%2F%2Forg%3Foid%3D116230742940&tab=inside&z=19.46" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+              <span data-i18n="linkYandex">Яндекс Карты</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ==================== FOOTER ==================== -->
+<footer>
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <img src="images/avatar.jpg" alt="Планета" width="42" height="42" />
+      <span>ПЛАНЕТА</span>
+    </div>
+    <p class="footer-note" data-i18n="footerText">
+      Одежда и обувь для всей семьи • Павлодар, Привокзальная площадь, 1А, ТД «Саяхат», 1 этаж • 09:00–20:00 ежедневно
+    </p>
+    <div class="footer-links">
+      <a href="https://wa.me/77476048960" target="_blank" rel="noopener">WhatsApp</a>
+      <a href="tel:+77476048960">+7 747 604 8960</a>
+      <a href="https://www.instagram.com/planeta_pvl14/" target="_blank" rel="noopener">@planeta_pvl14</a>
+      <a href="https://www.google.com/maps/@52.2999931,76.9693507,20.02z?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener">Google Maps</a>
+      <a href="https://2gis.kz/pavlodar/inside/15622496862601244/firm/70000001063376437?m=76.970256%2C52.299945%2F20.03" target="_blank" rel="noopener">2ГИС</a>
+      <a href="https://yandex.kz/maps/190/pavlodar/?ll=76.969568%2C52.299992&mode=poi&poi%5Bpoint%5D=76.969676%2C52.300002&poi%5Buri%5D=ymapsbm1%3A%2F%2Forg%3Foid%3D116230742940&tab=inside&z=19.46" target="_blank" rel="noopener" data-i18n="linkYandex">Яндекс Карты</a>
+    </div>
+  </div>
+</footer>
+
+<!-- ==================== MOBILE STICKY IG-STYLE CTA DOCK ==================== -->
+<nav class="mobile-dock" aria-label="Быстрые действия">
+  <a class="dock-primary" href="https://wa.me/77476048960?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%83%D1%82%D0%BE%D1%87%D0%BD%D0%B8%D1%82%D1%8C%20%D0%BD%D0%B0%D0%BB%D0%B8%D1%87%D0%B8%D0%B5%20%D0%B8%20%D1%80%D0%B0%D0%B7%D0%BC%D0%B5%D1%80%D1%8B%20%D0%B2%20%C2%AB%D0%9F%D0%BB%D0%B0%D0%BD%D0%B5%D1%82%D0%B5%C2%BB." target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z"/></svg>
+    <span>WhatsApp</span>
+  </a>
+  <a href="https://www.google.com/maps/@52.2999931,76.9693507,20.02z?entry=ttu&g_ep=EgoyMDI2MTIxNi4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+    <span data-i18n="dockMaps">Карты</span>
+  </a>
+  <a href="https://www.instagram.com/planeta_pvl14/" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37Z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+    <span>Instagram</span>
+  </a>
+</nav>
+
+<!-- ==================== LIGHTBOX ==================== -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Просмотр фото">
+  <div class="lightbox-inner">
+    <button type="button" class="lightbox-close" id="lightboxClose" aria-label="Закрыть">&times;</button>
+    <img id="lightboxImg" src="" alt="" />
+    <div class="lightbox-meta">
+      <div>
+        <strong id="lightboxTitle"></strong>
+        <span id="lightboxDesc"></span>
+      </div>
+      <a href="https://wa.me/77476048960" target="_blank" rel="noopener" class="cta-btn primary" style="min-height:42px; padding:0 16px; font-size:13.5px;">
+        <span data-i18n="lightboxCta">Узнать размер</span>
+      </a>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+  /* ---------------- 1. Translations (RU / EN) ---------------- */
+  const i18n = {
+    ru: {
+      brandSub: 'ПАВЛОДАР',
+      navAbout: 'О магазине',
+      navGallery: 'Ассортимент',
+      navContacts: 'Карты и контакты',
+      headerCta: 'WhatsApp',
+      heroEyebrow: 'Открыты ежедневно • 09:00–20:00',
+      heroTitle: 'Планета',
+      heroTagline: 'Одежда • Обувь • Для всей семьи',
+      heroSub: 'Уютный магазин для всей семьи в Павлодаре. Привозы каждую неделю: куртки, джинсы, обувь, одежда для дома и подарки. Размеры и наличие подскажем в WhatsApp или Instagram Direct.',
+      metaAddress: 'ТД «Саяхат», 1 этаж',
+      metaHours: '09:00–20:00 ежедневно',
+      ctaWa: 'WhatsApp / Написать',
+      ctaMaps: 'Google Maps',
+      quickOpen: 'Быстрый переход:',
+      yandexShort: 'Яндекс Карты',
+      badgeWeekly: 'Привозы каждую неделю',
+      badgeFloor: 'ТД «Саяхат», 1 этаж',
+      badgeStreet: 'Привокзальная пл., 1А',
+      mq1: 'Одежда и обувь для всей семьи',
+      mq2: 'Привозы каждую неделю',
+      mq3: 'ТД «Саяхат» • 1 этаж',
+      mq4: '09:00–20:00 ежедневно',
+      mq5: '@planeta_pvl14 • Павлодар',
+      benKicker: 'Почему выбирают нас',
+      benTitle: 'Всё для гардероба семьи',
+      ben1Title: 'Привозы каждую неделю',
+      ben1Desc: 'Регулярно обновляем ассортимент: сезонные куртки, джинсы, обувь, уютная домашняя одежда и новинки.',
+      ben2Title: 'Для всей семьи',
+      ben2Desc: 'Мужской, женский и детский отделы в одном месте — легко собрать образ и подарки за один визит.',
+      ben3Title: 'Удобно добраться',
+      ben3Desc: 'Напротив ж/д вокзала — Привокзальная площадь, 1А, ТД «Саяхат», 1 этаж. Работаем без выходных.',
+      ben4Title: 'Размеры — за минуту',
+      ben4Desc: 'Напишите нам в WhatsApp или Instagram Direct @planeta_pvl14 — уточним наличие моделей и размеров.',
+      galKicker: '@planeta_pvl14 • Витрина',
+      galTitle: 'Свежие фото из Instagram',
+      galAll: 'Все 129+ постов',
+      tagHome: 'Для дома',
+      tagWarm: 'Тёплая коллекция',
+      tagBase: 'База',
+      tagCozy: 'Уют',
+      tagLingerie: 'В зале',
+      tagKids: 'Детям',
+      item1Title: 'Махровые халаты',
+      item1Desc: 'Кремовый, тёмно-синий и чёрный с золотистой каймой',
+      item2Title: 'Утеплённые брюки',
+      item2Desc: 'Тёплый флисовый подклад и высокая посадка',
+      item3Title: 'Базовые футболки',
+      item3Desc: 'На каждый день и для активного отдыха',
+      item4Title: 'Халат с капюшоном',
+      item4Desc: 'Мягкий плюш с принтом «сердца» и поясом',
+      item5Title: 'Нижнее бельё',
+      item5Desc: 'Базовые и кружевные модели в наличии в зале',
+      item6Title: 'Подарки и игрушки',
+      item6Desc: 'Приятные подарки для маленьких гостей',
+      sfKicker: 'Как нас узнать',
+      sfTitle: 'ТД «Саяхат», 1 этаж — прямо у остановки',
+      sfDesc: 'Нас легко найти напротив железнодорожного вокзала Павлодара по вывеске «ПЛАНЕТА ОДЕЖДЫ И ОБУВИ» на здании ТД «Саяхат». Заходите на примерку всей семьёй каждый день с 09:00 до 20:00.',
+      sfBtn2gis: 'Открыть в 2ГИС',
+      sfBtnCall: 'Позвонить',
+      conKicker: 'Маршрут и связь',
+      conTitle: 'Как к нам приехать',
+      lblAddr: 'Адрес',
+      valAddr: 'г. Павлодар, Привокзальная площадь, 1А, 140000',
+      valFloor: 'ТД «Саяхат», 1 этаж (напротив ж/д вокзала)',
+      lblHours: 'Режим работы',
+      valHours: 'Ежедневно с 09:00 до 20:00',
+      lblPhone: 'Телефон / WhatsApp',
+      phoneHint: 'Позвоните или напишите в WhatsApp',
+      igHint: 'Новинки и наличие размеров — в Direct',
+      btnWa: 'Написать в WhatsApp',
+      btnCall: 'Позвонить',
+      tabYandex: 'Яндекс Карты',
+      gisDesc: 'г. Павлодар, Привокзальная площадь, 1А, 1 этаж (140006/S00T7K6). Постройте удобный маршрут на авто, пешком или на трамвае прямо в приложении 2ГИС.',
+      gisOpenBtn: 'Открыть маршрут в 2ГИС',
+      linkYandex: 'Яндекс Карты',
+      footerText: 'Одежда и обувь для всей семьи • Павлодар, Привокзальная площадь, 1А, ТД «Саяхат», 1 этаж • 09:00–20:00 ежедневно',
+      dockMaps: 'Карты',
+      lightboxCta: 'Узнать размер'
+    },
+    en: {
+      brandSub: 'PAVLODAR',
+      navAbout: 'About',
+      navGallery: 'Collection',
+      navContacts: 'Maps & Contact',
+      headerCta: 'WhatsApp',
+      heroEyebrow: 'Open daily • 09:00–20:00',
+      heroTitle: 'Planeta',
+      heroTagline: 'Clothing • Footwear • Whole Family',
+      heroSub: 'A welcoming family apparel and footwear store in Pavlodar. New arrivals every week: coats, jeans, shoes, homewear, and gifts. Message us on WhatsApp or Instagram Direct for sizes.',
+      metaAddress: 'Sayakhat Mall, 1st floor',
+      metaHours: '09:00–20:00 daily',
+      ctaWa: 'WhatsApp / Message',
+      ctaMaps: 'Google Maps',
+      quickOpen: 'Quick links:',
+      yandexShort: 'Yandex Maps',
+      badgeWeekly: 'Weekly new arrivals',
+      badgeFloor: 'Sayakhat Mall, 1st floor',
+      badgeStreet: 'Privokzalnaya Sq., 1A',
+      mq1: 'Clothing & footwear for the whole family',
+      mq2: 'New arrivals every week',
+      mq3: 'Sayakhat Mall • 1st floor',
+      mq4: '09:00–20:00 daily',
+      mq5: '@planeta_pvl14 • Pavlodar',
+      benKicker: 'Why families choose us',
+      benTitle: 'Everything for your wardrobe',
+      ben1Title: 'Weekly arrivals',
+      ben1Desc: 'Fresh stock every week: seasonal coats, jeans, footwear, cozy homewear, and daily essentials.',
+      ben2Title: 'For the whole family',
+      ben2Desc: 'Men’s, women’s, and kids’ clothing in one convenient place — outfits and gifts in a single visit.',
+      ben3Title: 'Easy to reach',
+      ben3Desc: 'Right across from Pavlodar railway station — Privokzalnaya Sq., 1A, Sayakhat Mall, 1st floor.',
+      ben4Title: 'Fast size checks',
+      ben4Desc: 'Message us on WhatsApp or Instagram Direct @planeta_pvl14 to confirm available colors and sizes.',
+      galKicker: '@planeta_pvl14 • Showcase',
+      galTitle: 'Fresh from Instagram',
+      galAll: 'All 129+ posts',
+      tagHome: 'Homewear',
+      tagWarm: 'Warm Edit',
+      tagBase: 'Essentials',
+      tagCozy: 'Cozy',
+      tagLingerie: 'In Store',
+      tagKids: 'Kids',
+      item1Title: 'Plush Bathrobes',
+      item1Desc: 'Ivory, navy, and black styles with gold Greek-key trim',
+      item2Title: 'Fleece-Lined Trousers',
+      item2Desc: 'Soft warm lining with a flattering high waist',
+      item3Title: 'Essential T-Shirts',
+      item3Desc: 'Everyday comfort for casual and active wear',
+      item4Title: 'Hooded Fleece Robe',
+      item4Desc: 'Soft plum plush robe with white heart print',
+      item5Title: 'Lingerie & Basics',
+      item5Desc: 'Everyday and lace styles available in store',
+      item6Title: 'Gifts & Toys',
+      item6Desc: 'Fun dolls and gift ideas for young shoppers',
+      sfKicker: 'Find our entrance',
+      sfTitle: 'Sayakhat Mall, 1st floor — by the tram stop',
+      sfDesc: 'Look for the “ПЛАНЕТА ОДЕЖДЫ И ОБУВИ” sign across from Pavlodar railway station. Visit us daily from 09:00 to 20:00.',
+      sfBtn2gis: 'Open in 2GIS',
+      sfBtnCall: 'Call now',
+      conKicker: 'Directions & Contact',
+      conTitle: 'How to find us',
+      lblAddr: 'Address',
+      valAddr: 'Pavlodar, Privokzalnaya Square, 1A, 140000',
+      valFloor: 'Sayakhat Mall, 1st floor (across from railway station)',
+      lblHours: 'Opening hours',
+      valHours: 'Daily 09:00–20:00',
+      lblPhone: 'Phone / WhatsApp',
+      phoneHint: 'Call or message us on WhatsApp',
+      igHint: 'New arrivals & sizes in Direct',
+      btnWa: 'Message on WhatsApp',
+      btnCall: 'Call us',
+      tabYandex: 'Yandex Maps',
+      gisDesc: 'Pavlodar, Privokzalnaya Sq., 1A, 1st floor (140006/S00T7K6). Build your route by car, on foot, or by tram inside 2GIS.',
+      gisOpenBtn: 'Open route in 2GIS',
+      linkYandex: 'Yandex Maps',
+      footerText: 'Clothing & footwear for the whole family • Pavlodar, Privokzalnaya Sq., 1A, Sayakhat Mall, 1st floor • Daily 09:00–20:00',
+      dockMaps: 'Maps',
+      lightboxCta: 'Ask for size'
+    },
+    kk: {
+      brandSub: 'ПАВЛОДАР',
+      navAbout: 'Дүкен туралы',
+      navGallery: 'Тауарлар',
+      navContacts: 'Карталар және байланыс',
+      headerCta: 'WhatsApp',
+      heroEyebrow: 'Күн сайын ашық • 09:00–20:00',
+      heroTitle: 'Планета',
+      heroTagline: 'Киім • Аяқ киім • Бүкіл отбасыға',
+      heroSub: 'Павлодардағы бүкіл отбасыға арналған жайлы дүкен. Апта сайын жаңа тауар келеді: күртелер, джинсы, аяқ киім, үй киімдері және сыйлықтар. Өлшемдер мен бар-жоғын WhatsApp немесе Instagram Direct-тен біле аласыз.',
+      metaAddress: '«Саяхат» СҮ, 1-қабат',
+      metaHours: 'Күн сайын 09:00–20:00',
+      ctaWa: 'WhatsApp / Жазу',
+      ctaMaps: 'Google Maps',
+      quickOpen: 'Жылдам өту:',
+      yandexShort: 'Яндекс Карталар',
+      badgeWeekly: 'Апта сайын жаңа тауар',
+      badgeFloor: '«Саяхат» СҮ, 1-қабат',
+      badgeStreet: 'Привокзальная ал., 1А',
+      mq1: 'Бүкіл отбасыға арналған киім мен аяқ киім',
+      mq2: 'Апта сайын жаңа тауар',
+      mq3: '«Саяхат» СҮ • 1-қабат',
+      mq4: 'Күн сайын 09:00–20:00',
+      mq5: '@planeta_pvl14 • Павлодар',
+      benKicker: 'Неліктен бізді таңдайды',
+      benTitle: 'Отбасыңыздың гардеробына арналған бәрі',
+      ben1Title: 'Апта сайын жаңа тауар',
+      ben1Desc: 'Ассортиментті үнемі жаңартып отырамыз: маусымдық күртелер, джинсы, аяқ киім, жайлы үй киімдері мен жаңа үлгілер.',
+      ben2Title: 'Бүкіл отбасыға арналған',
+      ben2Desc: 'Ерлер, әйелдер және балалар киімдері бір жерде — бір келгенде киім де, сыйлық та таңдап алуға ыңғайлы.',
+      ben3Title: 'Келуге ыңғайлы',
+      ben3Desc: 'Т/ж вокзалына қарсы — Привокзальная алаңы, 1А, «Саяхат» СҮ, 1-қабат. Демалыссыз жұмыс істейміз.',
+      ben4Title: 'Өлшемдер — бір минутта',
+      ben4Desc: 'WhatsApp немесе Instagram Direct @planeta_pvl14-ке жазыңыз — үлгілер мен өлшемдердің бар-жоғын тез айтамыз.',
+      galKicker: '@planeta_pvl14 • Көрме',
+      galTitle: 'Instagram-нан жаңа суреттер',
+      galAll: 'Барлық 129+ жазба',
+      tagHome: 'Үйге',
+      tagWarm: 'Жылы топтама',
+      tagBase: 'База',
+      tagCozy: 'Жайлылық',
+      tagLingerie: 'Залда бар',
+      tagKids: 'Балаларға',
+      item1Title: 'Махровый халаттар',
+      item1Desc: 'Алтын жиекті крем, қою көк және қара түсті үлгілер',
+      item2Title: 'Жылытылған шалбар',
+      item2Desc: 'Жұмсақ флис астары және биік белі бар',
+      item3Title: 'Базалық футболкалар',
+      item3Desc: 'Күнделікті киюге және белсенді демалысқа',
+      item4Title: 'Капюшонды халат',
+      item4Desc: 'Белдігі және «жүрекше» өрнегі бар жұмсақ плюш',
+      item5Title: 'Іш киімдер',
+      item5Desc: 'Базалық және шілтерлі үлгілер залда бар',
+      item6Title: 'Сыйлықтар мен ойыншықтар',
+      item6Desc: 'Кішкентай қонақтарға арналған сыйлықтар',
+      sfKicker: 'Бізді қалай табуға болады',
+      sfTitle: '«Саяхат» СҮ, 1-қабат — аялдаманың дәл жанында',
+      sfDesc: 'Павлодар т/ж вокзалына қарсы «Саяхат» СҮ ғимаратындағы «ПЛАНЕТА ОДЕЖДЫ И ОБУВИ» маңдайшасынан оңай табасыз. Күн сайын 09:00-ден 20:00-ге дейін күтеміз.',
+      sfBtn2gis: '2ГИС-те ашу',
+      sfBtnCall: 'Қоңырау шалу',
+      conKicker: 'Бағыт және байланыс',
+      conTitle: 'Бізге қалай келуге болады',
+      lblAddr: 'Мекенжай',
+      valAddr: 'Павлодар қ., Привокзальная алаңы, 1А, 140000',
+      valFloor: '«Саяхат» СҮ, 1-қабат (т/ж вокзалына қарсы)',
+      lblHours: 'Жұмыс уақыты',
+      valHours: 'Күн сайын 09:00–20:00',
+      lblPhone: 'Телефон / WhatsApp',
+      phoneHint: 'Қоңырау шалыңыз немесе WhatsApp-қа жазыңыз',
+      igHint: 'Жаңа тауар мен өлшемдер — Direct-те',
+      btnWa: 'WhatsApp-қа жазу',
+      btnCall: 'Қоңырау шалу',
+      tabYandex: 'Яндекс Карталар',
+      gisDesc: 'Павлодар қ., Привокзальная алаңы, 1А, 1-қабат (140006/S00T7K6). Көлікпен, жаяу немесе трамваймен бағытты 2ГИС қосымшасында құрыңыз.',
+      gisOpenBtn: '2ГИС-те бағытты ашу',
+      linkYandex: 'Яндекс Карталар',
+      footerText: 'Бүкіл отбасыға арналған киім мен аяқ киім • Павлодар қ., Привокзальная алаңы, 1А, «Саяхат» СҮ, 1-қабат • Күн сайын 09:00–20:00',
+      dockMaps: 'Карталар',
+      lightboxCta: 'Өлшемді білу'
+    }
+  };
+
+  let currentLang = 'ru';
+  const langButtons = document.querySelectorAll('.lang-switch button');
+
+  const pageTitles = {
+    ru: 'Планета — Одежда и обувь для всей семьи | Павлодар',
+    kk: 'Планета — Бүкіл отбасыға арналған киім мен аяқ киім | Павлодар',
+    en: 'Planeta — Clothing & Footwear for the Whole Family | Pavlodar'
+  };
+
+  function applyLang(lang) {
+    if (!i18n[lang]) lang = 'ru';
+    currentLang = lang;
+    const dict = i18n[lang];
+    document.documentElement.lang = lang;
+    langButtons.forEach((btn) => {
+      const active = btn.dataset.lang === lang;
+      btn.classList.toggle('active', active);
+      btn.setAttribute('aria-pressed', String(active));
+    });
+    document.querySelectorAll('[data-i18n]').forEach((el) => {
+      const key = el.getAttribute('data-i18n');
+      if (dict[key]) el.textContent = dict[key];
+    });
+    document.title = pageTitles[lang];
+    try { localStorage.setItem('planeta_lang', lang); } catch (_) {}
+
+    const activeMapTab = document.querySelector('.map-tab.active');
+    if (activeMapTab && activeMapTab.dataset.map === 'google' && mapIframe) {
+      const url = mapSources.google.replace('hl=ru', `hl=${lang}`);
+      if (mapIframe.getAttribute('src') !== url) mapIframe.setAttribute('src', url);
+    }
+  }
+
+  langButtons.forEach((btn) => {
+    btn.addEventListener('click', () => applyLang(btn.dataset.lang));
+  });
+
+  /* ---------------- 2. Scroll Progress Rail & Sticky Header ---------------- */
+  const scrollRail = document.getElementById('scrollRail');
+  const siteHeader = document.getElementById('siteHeader');
+  const heroBackdrop = document.getElementById('heroBackdrop');
+  const heroOrbit = document.getElementById('heroOrbit');
+  const heroMedallion = document.getElementById('heroMedallion');
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  let scrollTicking = false;
+  function updateScrollEffects() {
+    scrollTicking = false;
+    const y = window.scrollY || 0;
+    const docH = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = docH > 0 ? Math.min(1, Math.max(0, y / docH)) : 0;
+    scrollRail.style.transform = `scaleX(${progress})`;
+    siteHeader.classList.toggle('scrolled', y > 24);
+
+    if (!prefersReduced && y < window.innerHeight * 1.4) {
+      if (heroBackdrop) heroBackdrop.style.transform = `translate3d(0, ${y * 0.16}px, 0)`;
+      if (heroOrbit) heroOrbit.style.transform = `translate3d(0, calc(-50% + ${y * 0.08}px), 0)`;
+      if (heroMedallion) heroMedallion.style.transform = `translate3d(0, ${y * -0.05}px, 0)`;
+    }
+  }
+
+  window.addEventListener('scroll', () => {
+    if (!scrollTicking) {
+      scrollTicking = true;
+      window.requestAnimationFrame(updateScrollEffects);
+    }
+  }, { passive: true });
+  updateScrollEffects();
+
+  /* ---------------- 3. Reveal on Scroll ---------------- */
+  const revealEls = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window && !prefersReduced) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    revealEls.forEach((el) => io.observe(el));
+  } else {
+    revealEls.forEach((el) => el.classList.add('visible'));
+  }
+
+  /* ---------------- 4. 21st.dev Spotlight Card (@ibelick) ---------------- */
+  if (!prefersReduced) {
+    document.querySelectorAll('.spotlight-card').forEach((card) => {
+      card.addEventListener('pointermove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        card.style.setProperty('--spot-x', `${x}px`);
+        card.style.setProperty('--spot-y', `${y}px`);
+        card.style.setProperty('--spot-alpha', '1');
+      });
+      card.addEventListener('pointerleave', () => {
+        card.style.setProperty('--spot-alpha', '0');
+      });
+    });
+  }
+
+  /* ---------------- 5. 21st.dev Magnetic Button (@bundui) ---------------- */
+  if (!prefersReduced && window.matchMedia('(pointer: fine)').matches) {
+    document.querySelectorAll('.magnetic').forEach((wrap) => {
+      const strength = 0.22;
+      wrap.addEventListener('pointermove', (e) => {
+        const rect = wrap.getBoundingClientRect();
+        const dx = (e.clientX - (rect.left + rect.width / 2)) * strength;
+        const dy = (e.clientY - (rect.top + rect.height / 2)) * strength;
+        wrap.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
+      });
+      wrap.addEventListener('pointerleave', () => {
+        wrap.style.transform = 'translate3d(0, 0, 0)';
+      });
+    });
+  }
+
+  /* ---------------- 6. Interactive Map Switcher ---------------- */
+  const mapSources = {
+    google: 'https://maps.google.com/maps?q=52.2999931,76.9693507&z=19&output=embed&hl=ru',
+    yandex: 'https://yandex.ru/map-widget/v1/?ll=76.969676%2C52.300002&z=18&pt=76.969676,52.300002,pm2rdm',
+    '2gis': ''
+  };
+  const mapIframe = document.getElementById('mapIframe');
+  const gisCard = document.getElementById('gisCard');
+  const mapTabs = document.querySelectorAll('.map-tab');
+
+  mapTabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const key = tab.dataset.map;
+      mapTabs.forEach((t) => {
+        const active = t === tab;
+        t.classList.toggle('active', active);
+        t.setAttribute('aria-selected', String(active));
+      });
+      if (key === '2gis') {
+        mapIframe.style.visibility = 'hidden';
+        gisCard.classList.add('active');
+      } else {
+        gisCard.classList.remove('active');
+        mapIframe.style.visibility = 'visible';
+        const url = key === 'google'
+          ? mapSources.google.replace('hl=ru', `hl=${currentLang}`)
+          : mapSources[key];
+        if (mapIframe.getAttribute('src') !== url) {
+          mapIframe.setAttribute('src', url);
+        }
+      }
+    });
+  });
+
+  /* ---------------- 7. Lookbook Lightbox ---------------- */
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightboxImg');
+  const lightboxTitle = document.getElementById('lightboxTitle');
+  const lightboxDesc = document.getElementById('lightboxDesc');
+  const lightboxClose = document.getElementById('lightboxClose');
+
+  function openLightbox(card) {
+    lightboxImg.src = card.dataset.img;
+    lightboxImg.alt = card.querySelector('img').alt;
+    const suffix = currentLang === 'kk' ? 'Kk' : currentLang === 'en' ? 'En' : 'Ru';
+    lightboxTitle.textContent = card.dataset[`title${suffix}`] || card.dataset.titleRu;
+    lightboxDesc.textContent = card.dataset[`desc${suffix}`] || card.dataset.descRu;
+    lightbox.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    lightboxClose.focus();
+  }
+
+  function closeLightbox() {
+    lightbox.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  document.querySelectorAll('.look-card').forEach((card) => {
+    card.addEventListener('click', () => openLightbox(card));
+    card.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        openLightbox(card);
+      }
+    });
+  });
+
+  lightboxClose.addEventListener('click', closeLightbox);
+  lightbox.addEventListener('click', (e) => {
+    if (e.target === lightbox) closeLightbox();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && lightbox.classList.contains('open')) closeLightbox();
+  });
+
+  // Restore saved language after DOM refs (mapIframe, mapSources) are initialized
+  try {
+    const savedLang = localStorage.getItem('planeta_lang');
+    if (savedLang && i18n[savedLang] && savedLang !== 'ru') {
+      applyLang(savedLang);
+    }
+  } catch (_) {}
+})();
+</script>
+</body>
+</html>

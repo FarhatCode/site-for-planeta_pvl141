@@ -1,0 +1,8 @@
+# Raw scraped HTML backup (not needed for deployment)
+images/instagram_page.html
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
